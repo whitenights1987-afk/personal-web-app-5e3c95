@@ -1,0 +1,505 @@
+/* The scrapbook: paper, tape, torn edges, photo backdrops, the door. */
+
+:root {
+  --cobalt: #1f47b0;
+  --turquoise: #1b8f93;
+  --tangerine: #ee7b22;
+  --coral: #e85f4f;
+  --bougainvillea: #c92c74;
+  --lemon: #f7d154;
+  --leaf: #37764f;
+  --ink: #1c2a4d;
+  --paper-shadow:
+    0 1px 1px rgb(60 40 10 / 0.12), 0 10px 22px -12px rgb(60 40 10 / 0.45);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .12 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark {
+  --paper-shadow:
+    0 1px 1px rgb(0 0 0 / 0.3), 0 14px 26px -12px rgb(0 0 0 / 0.75);
+}
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+.hand {
+  font-family: var(--font-heading);
+  text-wrap: balance;
+}
+
+button,
+a,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Photo backdrops ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--background);
+  pointer-events: none;
+}
+.backdrop::before,
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.backdrop::before {
+  background: var(--day) var(--pos, center) / cover no-repeat;
+  opacity: 0.82;
+}
+.backdrop::after {
+  background: linear-gradient(
+    170deg,
+    rgb(251 241 220 / 0.28),
+    rgb(251 241 220 / 0.62) 55%,
+    rgb(251 241 220 / 0.78)
+  );
+}
+.dark .backdrop::before {
+  background-image: var(--night);
+  opacity: 0.75;
+}
+.dark .backdrop::after {
+  background: linear-gradient(
+    170deg,
+    rgb(12 21 48 / 0.35),
+    rgb(12 21 48 / 0.72) 60%,
+    rgb(12 21 48 / 0.86)
+  );
+}
+
+/* ---------- Paper ---------- */
+.paper {
+  position: relative;
+  background: var(--grain), var(--card);
+  color: var(--card-foreground);
+  border-radius: 1.1rem;
+  box-shadow: var(--paper-shadow);
+}
+/* Torn bottom edge. The shadow sits on a wrapper because a mask would clip it. */
+.torn-wrap {
+  position: relative;
+  filter: drop-shadow(0 6px 7px rgb(60 40 10 / 0.24));
+}
+.torn {
+  background: var(--grain), var(--card);
+  color: var(--card-foreground);
+  border-radius: 1.1rem 1.1rem 0 0;
+  padding-bottom: 14px;
+  --tear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V7L231 10 222 6 211 11 203 8 190 13 181 9 172 11 160 5 149 9 141 7 128 12 117 8 109 10 96 6 84 11 77 9 63 13 52 8 43 10 31 5 20 11 11 8 0 7Z'/%3E%3C/svg%3E");
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 13px) no-repeat,
+    var(--tear) bottom / 240px 14px repeat-x;
+}
+.ruled {
+  background-image: repeating-linear-gradient(
+    transparent 0 1.9rem,
+    color-mix(in srgb, var(--turquoise) 32%, transparent) 1.9rem
+      calc(1.9rem + 1px)
+  );
+  background-attachment: local;
+  line-height: calc(1.9rem + 1px);
+}
+
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 5.6rem;
+  height: 1.5rem;
+  opacity: 0.88;
+  pointer-events: none;
+  clip-path: polygon(
+    0 0,
+    3% 18%,
+    0 36%,
+    3% 54%,
+    0 72%,
+    3% 100%,
+    100% 100%,
+    97% 80%,
+    100% 60%,
+    97% 40%,
+    100% 22%,
+    97% 0
+  );
+}
+.tape-tile {
+  background: url('/stickers/s5-9.webp') center / 1.5rem 1.5rem;
+}
+.tape-gingham {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgb(201 44 116 / 0.45) 0 6px,
+      transparent 6px 12px
+    ),
+    repeating-linear-gradient(
+      rgb(201 44 116 / 0.45) 0 6px,
+      transparent 6px 12px
+    ),
+    #ffe9ef;
+}
+.tape-lemon {
+  background: repeating-linear-gradient(
+    115deg,
+    #f7d154 0 9px,
+    #fbe59a 9px 18px
+  );
+}
+.tape-sea {
+  background: repeating-linear-gradient(
+    90deg,
+    #5cb9b8 0 10px,
+    #a5dbd3 10px 14px
+  );
+}
+
+/* A strip of label-maker paper, used for titles that sit on photographs. */
+.label-strip {
+  display: inline-block;
+  background: var(--grain), var(--card);
+  color: var(--card-foreground);
+  padding: 0.3rem 1rem 0.4rem;
+  border-radius: 0.35rem 0.8rem 0.45rem 0.9rem;
+  box-shadow: var(--paper-shadow);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 1.4rem 1.1rem 1.5rem 1.2rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 2px solid currentColor;
+  box-shadow: 2px 3px 0 currentColor;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease;
+}
+.btn:hover {
+  transform: translate(-1px, -1px) rotate(-0.6deg);
+  box-shadow: 3px 4px 0 currentColor;
+}
+.btn:active {
+  transform: translate(2px, 3px);
+  box-shadow: 0 0 0 currentColor;
+}
+.btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.btn-main {
+  background: var(--lemon);
+  color: var(--ink);
+}
+.btn-quiet {
+  border-color: transparent;
+  box-shadow: none;
+  background: var(--muted);
+}
+.btn-quiet:hover,
+.btn-quiet:active {
+  box-shadow: none;
+}
+.icon-btn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    transform 140ms ease;
+}
+.icon-btn:hover {
+  background: var(--accent);
+}
+.icon-btn:active {
+  transform: scale(0.9);
+}
+.icon-btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+:is(.btn, .icon-btn, .tap, .field, .sticker):focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.8rem;
+  border: 1.5px solid var(--input);
+  background: color-mix(in srgb, var(--background) 65%, var(--card));
+  color: var(--foreground);
+  font-size: 1.0625rem;
+}
+.field::placeholder {
+  color: var(--muted-foreground);
+}
+.dark .field {
+  color-scheme: dark;
+}
+
+/* ---------- Task checkbox: a tile that gets painted ---------- */
+.tile-check {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.45rem;
+  border: 2px dashed var(--input);
+  background: color-mix(in srgb, var(--background) 60%, var(--card));
+  overflow: hidden;
+}
+.tile-check > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url('/stickers/s5-9.webp') center / 112%;
+  transform: scale(0) rotate(-90deg);
+  transition: transform 320ms cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+[aria-checked='true'] .tile-check,
+.tile-check[data-on='true'] {
+  border: 2px solid var(--cobalt);
+}
+[aria-checked='true'] .tile-check > span,
+.tile-check[data-on='true'] > span {
+  transform: none;
+}
+
+/* ---------- The front door ---------- */
+.door-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 150svh);
+  aspect-ratio: 3 / 2;
+  translate: -50% -50%;
+  transform-origin: 50% 54%;
+  transition:
+    transform 1000ms cubic-bezier(0.6, 0, 0.8, 0.4) 450ms,
+    opacity 420ms ease 1020ms;
+}
+.door-stage[data-open='true'] {
+  transform: scale(2.6);
+  opacity: 0;
+}
+.door-hole {
+  position: absolute;
+  left: 39.66%;
+  top: 27.2%;
+  width: 20.72%;
+  height: 54%;
+  perspective: 900px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+.door-hole:focus-visible {
+  outline: 4px solid var(--lemon);
+  outline-offset: 6px;
+}
+.door-leaf {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50.1%;
+  overflow: hidden;
+  transition: transform 1000ms cubic-bezier(0.35, 0, 0.3, 1);
+}
+/* The full facade is shown through each leaf, shifted so the painting lines up. */
+.door-leaf img {
+  position: absolute;
+  max-width: none;
+  width: calc(100% / 0.2072 / 0.501);
+  height: calc(100% / 0.54);
+  top: calc(-27.2% / 0.54);
+}
+.door-leaf-l {
+  left: 0;
+  transform-origin: left;
+}
+.door-leaf-l img {
+  left: calc(-39.66% / 0.2072 / 0.501);
+}
+.door-leaf-r {
+  right: 0;
+  transform-origin: right;
+}
+.door-leaf-r img {
+  right: calc(-39.62% / 0.2072 / 0.501);
+}
+.door-hole:hover .door-leaf-l {
+  transform: rotateY(-9deg);
+}
+.door-hole:hover .door-leaf-r {
+  transform: rotateY(9deg);
+}
+[data-open='true'] .door-hole .door-leaf-l {
+  transform: rotateY(-108deg);
+}
+[data-open='true'] .door-hole .door-leaf-r {
+  transform: rotateY(108deg);
+}
+.night-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  background: radial-gradient(
+    ellipse 34% 60% at 50% 46%,
+    rgb(255 205 130 / 0.55),
+    rgb(38 52 104 / 0.86) 100%
+  );
+  mix-blend-mode: multiply;
+}
+.dark .night-wash {
+  display: block;
+}
+
+/* ---------- Motion ---------- */
+@keyframes sway {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+.sway {
+  animation: sway 3.4s ease-in-out infinite alternate;
+  transform-origin: 50% 0;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-1deg);
+  }
+}
+.arrive {
+  animation: arrive 520ms cubic-bezier(0.2, 0.8, 0.3, 1.15) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes fling {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      rotate(var(--turn)) scale(var(--s, 1));
+    opacity: 0;
+  }
+}
+.particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: fling var(--t, 1300ms) cubic-bezier(0.12, 0.7, 0.4, 1) forwards;
+}
+@keyframes bloom {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(-80deg);
+  }
+  45%,
+  75% {
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -70%) scale(0.9);
+    opacity: 0;
+  }
+}
+.bloom {
+  position: absolute;
+  animation: bloom 1600ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.reel {
+  animation: spin 3s linear infinite;
+  animation-play-state: paused;
+}
+[data-playing='true'] .reel {
+  animation-play-state: running;
+}
+@keyframes shake {
+  20% {
+    transform: translate(-9px, 5px) rotate(-8deg);
+  }
+  40% {
+    transform: translate(9px, -6px) rotate(7deg);
+  }
+  60% {
+    transform: translate(-7px, -4px) rotate(-5deg);
+  }
+  80% {
+    transform: translate(6px, 4px) rotate(4deg);
+  }
+}
+.shaking {
+  animation: shake 420ms ease-in-out 2;
+}
+
+html[data-motion='calm'] *,
+html[data-motion='calm'] *::before,
+html[data-motion='calm'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+/* Kept separate: a browser without view transitions drops any rule naming them. */
+html[data-motion='calm']::view-transition-group(*),
+html[data-motion='calm']::view-transition-old(*),
+html[data-motion='calm']::view-transition-new(*) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
